@@ -1,0 +1,37 @@
+{
+  "name": "@getgitops/scanner",
+  "version": "0.1.0",
+  "description": "Análisis de repositorios con Trivy, Syft y Gitleaks (binarios fijados y verificados por SHA-256)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test $(find src -name '*.test.ts')",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getgitops/gitops-cli.git",
+    "directory": "packages/scanner"
+  },
+  "bugs": {
+    "url": "https://github.com/getgitops/gitops-cli/issues"
+  },
+  "homepage": "https://github.com/getgitops/gitops-cli/tree/main/packages/scanner#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

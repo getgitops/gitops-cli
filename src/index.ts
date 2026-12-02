@@ -89,7 +89,7 @@ tools
   .description('Downloads and verifies the pinned versions of every scanner')
   .action(async () => {
     try {
-      (await import('./utils/installs')).installAllTools();
+      (await import('@getgitops/scanner')).installAllTools();
     } catch (error: unknown) {
       console.error(`Error installing tools: ${error instanceof Error ? error.message : error}`);
       process.exitCode = 1;
