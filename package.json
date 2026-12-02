@@ -10,9 +10,9 @@
     "gops": "./dist/index.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "npm run build -w @getgitops/scanner && tsc",
     "start": "tsx src/index.ts",
-    "test": "node --import tsx --test $(find src -name '*.test.ts')",
+    "test": "npm run build -w @getgitops/scanner && node --import tsx --test $(find src packages/scanner/src -name '*.test.ts')",
     "prepack": "npm run build",
     "tools:update": "tsx scripts/update-tools.ts"
   },
@@ -31,11 +31,15 @@
     "access": "public"
   },
   "dependencies": {
+    "@getgitops/scanner": "^0.1.0",
     "commander": "^12.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "tsx": "^4.7.0",
     "typescript": "^5.0.0"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

@@ -1,5 +1,5 @@
 /**
- * Regenera src/utils/tool-versions.ts con las versiones fijadas de las
+ * Regenera packages/scanner/src/tool-versions.ts con las versiones fijadas de las
  * herramientas externas (trivy, syft, gitleaks) y el SHA-256 de cada archivo.
  *
  * Uso:
@@ -13,10 +13,10 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { PinnedTool, ToolName } from '../src/utils/tool-versions';
+import type { PinnedTool, ToolName } from '../packages/scanner/src/tool-versions';
 
 const MIN_RELEASE_AGE_DAYS = 7;
-const OUTPUT_FILE = join(__dirname, '..', 'src', 'utils', 'tool-versions.ts');
+const OUTPUT_FILE = join(__dirname, '..', 'packages', 'scanner', 'src', 'tool-versions.ts');
 
 type Platform = 'darwin-arm64' | 'darwin-x64' | 'linux-arm64' | 'linux-x64';
 
@@ -91,7 +91,7 @@ function ageInDays(publishedAt: string): number {
 
 async function loadCurrent(): Promise<Partial<Record<ToolName, PinnedTool>>> {
   try {
-    return (await import('../src/utils/tool-versions')).PINNED_TOOLS;
+    return (await import('../packages/scanner/src/tool-versions')).PINNED_TOOLS;
   } catch {
     return {};
   }

@@ -82,7 +82,7 @@ ref) automatically. The `--git-*` flags take precedence.
 
 `gops creport scan` downloads Trivy, Syft and Gitleaks on first use into
 `~/.gitops-cli/tools/<tool>/<version>/`. Versions are pinned in
-`src/utils/tool-versions.ts`, together with the SHA-256 of every release
+`packages/scanner/src/tool-versions.ts`, together with the SHA-256 of every release
 archive; a download whose checksum does not match is rejected.
 
 Run `gops tools install` to download them ahead of time (for example, when
